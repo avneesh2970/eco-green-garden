@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+a.active hr{
+    display: block;
+}
+
+*{
+    font-family: 'Outfit', 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.prata-regular {
+    font-family: "Prata", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+::-webkit-scrollbar{
+    display: none;
+}
+
+@media (max-width:640px) {
+    a.active{
+        background-color: #064e3b; /* Premium Emerald-900 instead of harsh black */
+        color: white;
+    }
+}
+
+/* --- Premium Botanical Backdrop Layer --- */
+body {
+    margin: 0;
+    padding: 0;
+    color: #292524; /* Warm stone-800 text instead of pure harsh black */
+    background-color: #fcfcfb; /* Elegant off-white cream base */
+    
+     
+    background-attachment: fixed;
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 35s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+
+/* Customizes the close 'X' button to look minimal and elegant */
+.Toastify__close-button {
+  color: #78716c !important; /* stone-500 */
+  opacity: 0.6;
+  align-self: center;
+  transition: opacity 0.2s ease;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1;
+  color: #064e3b !important; /* emerald-900 */
+}
+
+/* Aligns your success/error icons cleanly with the botanical theme */
+.Toastify__toast-icon {
+  width: 20px;
+  margin-inline-end: 12px;
+}
+
+/* Overrides default colors for standard success/error icon fill states */
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: #065f46 !important; /* emerald-800 */
+}
+.Toastify__toast--error .Toastify__toast-icon svg {
+  fill: #991b1b !important; /* red-800 */
+}
