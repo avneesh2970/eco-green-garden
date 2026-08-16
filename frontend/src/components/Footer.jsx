@@ -153,8 +153,8 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="mailto:contact@ecogreengarden.com" className='hover:text-emerald-300 transition-colors duration-200 underline underline-offset-4 decoration-emerald-800'>
-                  contact@ecogreengarden.com
+                <a href="mailto:contact@ecogreengarden.in" className='hover:text-emerald-300 transition-colors duration-200 underline underline-offset-4 decoration-emerald-800'>
+                  contact@ecogreengarden.in
                 </a>
               </li>
               <li className='text-stone-400 leading-relaxed pt-1'>
@@ -169,7 +169,7 @@ const Footer = () => {
 
         {/* Divider & Copyright */}
         <div className='pt-8 border-t border-emerald-900/60 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs tracking-wide text-stone-500'>
-          <p>© 2026 ecogreengarden.com. All Rights Reserved.</p>
+          <p>© 2026 ecogreengarden.in. All Rights Reserved.</p>
           <div className='flex gap-6 opacity-85'>
             <Link to="/privacy" className='hover:text-stone-300 cursor-pointer transition-colors'>Privacy Policy</Link>
             <span className='hover:text-stone-300 cursor-pointer transition-colors'>Terms of Service</span>

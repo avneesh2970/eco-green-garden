@@ -90,7 +90,7 @@ const BlogDetail = () => {
       "name": "Eco Green Garden",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://ecogreengarden.com/webLogo1.png"
+        "url": "https://ecogreengarden.in/webLogo1.png"
       }
     },
     "description": blog.summary || (blog.paragraph ? blog.paragraph.substring(0, 160) : "")
@@ -104,7 +104,7 @@ const BlogDetail = () => {
         title={`${blog.title} | Eco Green Garden Blog`}
         description={blog.summary || (blog.paragraph ? blog.paragraph.substring(0, 155) : "Gardening tips, plant care guides and landscape insights from Eco Green Garden.")}
         keywords={`${blog.category || 'gardening'}, plant care, landscape design, Eco Green Garden, gardening tips`}
-        canonicalUrl={`https://ecogreengarden.com/blog/${blog._id || blog.id}`}
+        canonicalUrl={`https://ecogreengarden.in/blog/${blog._id || blog.id}`}
         ogImage={blog.image}
         ogType="article"
         schemaData={articleSchema}

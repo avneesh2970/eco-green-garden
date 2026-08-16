@@ -14,14 +14,14 @@ const homeSchema = {
   "@graph": [
     {
       "@type": "LocalBusiness",
-      "@id": "https://ecogreengarden.com/#organization",
+      "@id": "https://ecogreengarden.in/#organization",
       "name": "Eco Green Garden",
-      "url": "https://ecogreengarden.com",
-      "logo": "https://ecogreengarden.com/webLogo1.png",
-      "image": "https://ecogreengarden.com/webLogo1.png",
+      "url": "https://ecogreengarden.in",
+      "logo": "https://ecogreengarden.in/webLogo1.png",
+      "image": "https://ecogreengarden.in/webLogo1.png",
       "description": "Eco Green Garden is a premier horticultural nursery & landscape architecture firm in Amroha and Gajraula, Uttar Pradesh. Specializing in terrace gardens, villa landscaping, drip irrigation, vertical living walls, and wholesale plants across Delhi NCR.",
       "telephone": "+919760500048",
-      "email": "contact@ecogreengarden.com",
+      "email": "contact@ecogreengarden.in",
       "priceRange": "₹₹",
       "address": {
         "@type": "PostalAddress",
@@ -53,7 +53,7 @@ const Home = () => {
         title="Eco Green Garden | Premier Landscape Architecture & Botanical Nursery"
         description="Eco Green Garden offers expert landscape architecture, terrace gardens, villa landscaping, automated drip irrigation, vertical living walls, and wholesale nursery plant supply in Amroha, Gajraula, Moradabad & Delhi NCR."
         keywords="Eco Green Garden, landscape architecture, garden design, terrace garden, lawn care, drip irrigation, vertical garden, plant nursery Gajraula, nursery Amroha, Delhi NCR landscaping"
-        canonicalUrl="https://ecogreengarden.com"
+        canonicalUrl="https://ecogreengarden.in"
         schemaData={homeSchema}
       />
       <Hero />

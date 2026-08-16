@@ -8,13 +8,13 @@ const aboutSchema = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
   "name": "About Eco Green Garden",
-  "url": "https://ecogreengarden.com/about",
+  "url": "https://ecogreengarden.in/about",
   "description": "Learn about Eco Green Garden's legacy in landscape architecture, botanical nursery operations, organic plant cultivation, and wholesale distribution in Uttar Pradesh and Delhi NCR.",
   "publisher": {
     "@type": "Organization",
     "name": "Eco Green Garden",
-    "url": "https://ecogreengarden.com",
-    "logo": "https://ecogreengarden.com/webLogo1.png"
+    "url": "https://ecogreengarden.in",
+    "logo": "https://ecogreengarden.in/webLogo1.png"
   }
 };
 
@@ -28,7 +28,7 @@ const About = () => {
         title="About Us | Landscape Architects & Nursery Specialists | Eco Green Garden"
         description="Discover Eco Green Garden's story, horticultural expertise, and certified landscape architecture services in Amroha, Gajraula, Moradabad & Delhi NCR."
         keywords="about Eco Green Garden, landscape architecture company, botanical nursery UP, plant nursery Gajraula, nursery Amroha, certified horticulturists"
-        canonicalUrl="https://ecogreengarden.com/about"
+        canonicalUrl="https://ecogreengarden.in/about"
         schemaData={aboutSchema}
       />
 

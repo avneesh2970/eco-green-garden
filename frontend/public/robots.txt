@@ -8,4 +8,4 @@ Disallow: /payment
 Disallow: /summary
 Disallow: /verify
 
-Sitemap: https://ecogreengarden.com/sitemap.xml
+Sitemap: https://ecogreengarden.in/sitemap.xml

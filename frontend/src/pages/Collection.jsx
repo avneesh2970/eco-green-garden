@@ -93,7 +93,7 @@ const Collection = () => {
         title="Plant Nursery Collection & Botanical Catalog | Eco Green Garden"
         description="Browse Eco Green Garden's extensive nursery plant collection: Indoor tropicals, creepers, ground covers, fruit trees, palms, and timber trees in Amroha & Gajraula."
         keywords="plant nursery collection, indoor plants, fruit plants nursery, palm trees, timber plants, ground covers, Eco Green Garden plants, Gajraula nursery"
-        canonicalUrl="https://ecogreengarden.com/collection"
+        canonicalUrl="https://ecogreengarden.in/collection"
       />
 
       <div className="max-w-7xl mx-auto w-full">

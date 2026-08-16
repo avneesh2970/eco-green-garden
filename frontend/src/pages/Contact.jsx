@@ -22,17 +22,17 @@ const contactSchema = {
   "@graph": [
     {
       "@type": "ContactPage",
-      "@id": "https://ecogreengarden.com/contact#webpage",
-      "url": "https://ecogreengarden.com/contact",
+      "@id": "https://ecogreengarden.in/contact#webpage",
+      "url": "https://ecogreengarden.in/contact",
       "name": "Contact Eco Green Garden",
       "description": "Get in touch with Eco Green Garden for landscape architecture consultations, terrace garden design estimates, and wholesale plant procurement."
     },
     {
       "@type": "LocalBusiness",
-      "@id": "https://ecogreengarden.com/#organization",
+      "@id": "https://ecogreengarden.in/#organization",
       "name": "Eco Green Garden",
       "telephone": "+919760500048",
-      "email": "contact@ecogreengarden.com",
+      "email": "contact@ecogreengarden.in",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "City Yaqoobpur",
@@ -115,7 +115,7 @@ const Contact = ({ plantName, onClose }) => {
         title="Contact Us | Site Estimates & Plant Inquiry | Eco Green Garden"
         description="Contact Eco Green Garden for landscape architecture estimates, terrace garden planning, and wholesale plant inquiries in Amroha, Gajraula, Moradabad & Delhi NCR."
         keywords="contact Eco Green Garden, landscape consultation, plant enquiry, garden designer Gajraula, nursery contact Amroha"
-        canonicalUrl="https://ecogreengarden.com/contact"
+        canonicalUrl="https://ecogreengarden.in/contact"
         schemaData={contactSchema}
       />
 
@@ -317,7 +317,7 @@ const Contact = ({ plantName, onClose }) => {
                 <div>
                   <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Direct Hotline</p>
                   <p className="text-slate-700 font-medium mt-1 text-sm">+91 97605 00048</p>
-                  <p className="text-xs text-slate-400">contact@ecogreengarden.com</p>
+                  <p className="text-xs text-slate-400">contact@ecogreengarden.in</p>
                 </div>
               </div>
 

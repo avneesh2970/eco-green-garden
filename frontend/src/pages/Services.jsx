@@ -24,10 +24,10 @@ const Services = () => {
       "position": index + 1,
       "item": {
         "@type": "Service",
-        "@id": `https://ecogreengarden.com/services/${service.id}`,
+        "@id": `https://ecogreengarden.in/services/${service.id}`,
         "name": service.title,
         "description": service.description,
-        "url": `https://ecogreengarden.com/services/${service.id}`,
+        "url": `https://ecogreengarden.in/services/${service.id}`,
         "provider": {
           "@type": "LocalBusiness",
           "name": "Eco Green Garden"
@@ -43,7 +43,7 @@ const Services = () => {
         title="Landscape Architecture & Garden Services | Eco Green Garden"
         description="Explore 18 professional horticultural services by Eco Green Garden: Terrace gardens, villa landscape design, drip irrigation, vertical living walls, turf laying & maintenance across Amroha, Gajraula & NCR."
         keywords="landscape architecture, terrace garden design, lawn care, drip irrigation, vertical garden, villa landscaping, commercial garden maintenance, Gajraula, Amroha, Delhi NCR"
-        canonicalUrl="https://ecogreengarden.com/services"
+        canonicalUrl="https://ecogreengarden.in/services"
         schemaData={servicesCatalogSchema}
       />
 

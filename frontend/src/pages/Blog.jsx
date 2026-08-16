@@ -66,7 +66,7 @@ const Blog = () => {
         title="Gardening Articles & Botanical News | Eco Green Garden"
         description="Read expert gardening tips, plant care guides, landscape architecture insights, and news from Eco Green Garden nursery experts."
         keywords="gardening blog, plant care guides, landscape tips, Eco Green Garden blog, terrace garden tips, organic soil treatment news"
-        canonicalUrl="https://ecogreengarden.com/blogs"
+        canonicalUrl="https://ecogreengarden.in/blogs"
       />
 
       {assets?.topleft && (

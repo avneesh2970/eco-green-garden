@@ -54,7 +54,7 @@ export default function ServiceDetail() {
     "@graph": [
       {
         "@type": "Service",
-        "@id": `https://ecogreengarden.com/services/${service.id}#service`,
+        "@id": `https://ecogreengarden.in/services/${service.id}#service`,
         "name": service.title,
         "serviceType": service.title,
         "description": service.longDescription || service.description,
@@ -70,7 +70,7 @@ export default function ServiceDetail() {
             "addressCountry": "IN"
           },
           "telephone": "+919760500048",
-          "url": "https://ecogreengarden.com"
+          "url": "https://ecogreengarden.in"
         },
         "areaServed": ["Amroha", "Gajraula", "Moradabad", "Delhi NCR", "Uttar Pradesh"],
         "hasOfferCatalog": {
@@ -87,7 +87,7 @@ export default function ServiceDetail() {
       },
       {
         "@type": "FAQPage",
-        "@id": `https://ecogreengarden.com/services/${service.id}#faq`,
+        "@id": `https://ecogreengarden.in/services/${service.id}#faq`,
         "mainEntity": (service.faqs || []).map((faq) => ({
           "@type": "Question",
           "name": faq.question,
@@ -104,19 +104,19 @@ export default function ServiceDetail() {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://ecogreengarden.com/"
+            "item": "https://ecogreengarden.in/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Services",
-            "item": "https://ecogreengarden.com/services"
+            "item": "https://ecogreengarden.in/services"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": service.title,
-            "item": `https://ecogreengarden.com/services/${service.id}`
+            "item": `https://ecogreengarden.in/services/${service.id}`
           }
         ]
       }
@@ -134,7 +134,7 @@ export default function ServiceDetail() {
         title={`${service.title} | Eco Green Garden`}
         description={service.metaDescription || service.description}
         keywords={service.keywords || `${service.title}, garden design, landscape architecture, Eco Green Garden`}
-        canonicalUrl={`https://ecogreengarden.com/services/${service.id}`}
+        canonicalUrl={`https://ecogreengarden.in/services/${service.id}`}
         ogImage={service.image}
         schemaData={schemaData}
       />
