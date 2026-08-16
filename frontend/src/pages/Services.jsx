@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { assets } from '../assets/assets';
+import { ArrowRight, Sparkles, ShieldCheck, CheckCircle } from 'lucide-react';
+import { servicesList } from '../assets/assets';
+import SEOHead from '../components/SEOHead';
 
 const Services = () => {
   const [isMounted, setIsMounted] = useState(false);
@@ -12,48 +13,66 @@ const Services = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const servicesList = [
-    { id: 'landscape-architecture', title: "Landscape Architecture", description: "Masterfully planned outdoor spaces combining art, architecture, and ecology to elevate your landscape layout entirely.", image: assets.Services1 },
-    { id: 'farmhouse-villa', title: "Farmhouse & Villa Garden", description: "Bespoke sprawling green sanctuaries tailored beautifully to match the grandeur and luxury of estate properties.", image: assets.Services2 },
-    { id: 'terrace-garden', title: "Terrace Garden", description: "Transforming empty rooftop spaces into breathtaking micro-climates and private high-altitude nature retreats.", image: assets.Services3 },
-    { id: 'commercial-gardens', title: "Commercial & Corporate Gardens", description: "Striking green environments purposefully designed to boost workspace productivity and deliver visual corporate prestige.", image: assets.Services4 },
-    { id: 'hospitality-resort', title: "Hospitality & Resort Garden", description: "Immersive, luxurious botanical concepts crafted explicitly to offer guests a remarkable, tranquil getaway experience.", image: assets.Services5 },
-    { id: 'garden-maintenance', title: "Garden Maintenance", description: "Comprehensive elite upkeep solutions ensuring your outdoor investments remain pristine, vibrant, and flourishing year-round.", image: assets.Services6 },
-    { id: 'lawn-turf', title: "Lawn & Turf Creation", description: "Precision grading, top-tier grass varieties, and flawless execution for deep-green, carpet-smooth natural turf lawns.", image: assets.Services7 },
-    { id: 'drip-irrigation', title: "Drip Irrigation Systems", description: "Smart, automated eco-watering layouts built to optimize targeted root hydration while slashing water waste efficiently.", image: assets.Services8 },
-    { id: 'water-features', title: "Water Features", description: "Elegant, serene custom waterfalls, stone fountains, and lily ponds introducing dynamic soundscapes to your backyard.", image: assets.Services9 },
-    { id: 'garden-lighting', title: "Garden Lighting", description: "Thoughtfully placed architectural lights transforming your daytime foliage layout into a warm, enchanting evening setting.", image: assets.Services10 },
-    { id: 'vertical-gardens', title: "Vertical Gardens", description: "Stunning living structural walls providing instant urban greenery, premium insulation, and lush vertical architecture.", image: assets.Services11 },
-    { id: 'pergola-gazebo', title: "Pergola & Gazebo Design", description: "Handcrafted wooden and metal outdoor lounges balancing dynamic shadows, structural durability, and leisure value.", image: assets.Services12 },
-    { id: 'indoor-plant-decor', title: "Indoor Plant Decor", description: "Curated collection of health-centric exotic houseplants curated perfectly for indoor offices and living rooms.", image: assets.Services13 },
-    { id: 'pathway-design', title: "Garden Pathway Design", description: "Artfully laid stone pavers, stepping pathways, and gravel trails navigating you seamlessly through nature.", image: assets.Services14 },
-    { id: 'sculpture-hardscape', title: "Sculpture & Hardscape Features", description: "Integrating bespoke geometric rockeries, retaining accents, and focal sculptures alongside thriving biological textures.", image: assets.Services15 },
-    { id: 'tree-shrub-pruning', title: "Tree & Shrub Pruning", description: "Expert artistic structural trimming ensuring your high canopy growth path remains disease-free and perfectly aesthetic.", image: assets.Services16 },
-    { id: 'soil-treatment', title: "Soil Treatment & Enrichment", description: "Re-engineering base dirt profiles with premium organic bio-nutrients for high-yield, long-term root health.", image: assets.Services17 },
-    { id: 'lawn-care', title: "Grass Cutting & Lawn Care", description: "Scheduled professional trimming, aeration, and precise treatments keeping your turf clean, uniform, and pest-resistant.", image: assets.Services18 }
-  ];
+  // Construct JSON-LD Schema for the 18 Services catalog
+  const servicesCatalogSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Eco Green Garden Horticultural & Landscape Services",
+    "description": "Comprehensive landscape architecture, terrace gardening, lawn turf creation, drip irrigation, and corporate landscape solutions in Uttar Pradesh and Delhi NCR.",
+    "itemListElement": servicesList.map((service, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "Service",
+        "@id": `https://ecogreengarden.com/services/${service.id}`,
+        "name": service.title,
+        "description": service.description,
+        "url": `https://ecogreengarden.com/services/${service.id}`,
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "Eco Green Garden"
+        }
+      }
+    }))
+  };
 
   return (
-    <section className="bg-[#f5f7f4] py-8 px-4 sm:px-8 lg:px-16 min-h-screen flex flex-col justify-center overflow-hidden font-['Work_Sans']">
+    <section className="bg-[#f5f7f4] py-12 px-4 sm:px-8 lg:px-16 min-h-screen flex flex-col justify-center overflow-hidden font-['Work_Sans'] text-stone-800">
+      {/* Dynamic SEO Head Integration */}
+      <SEOHead
+        title="Landscape Architecture & Garden Services | Eco Green Garden"
+        description="Explore 18 professional horticultural services by Eco Green Garden: Terrace gardens, villa landscape design, drip irrigation, vertical living walls, turf laying & maintenance across Amroha, Gajraula & NCR."
+        keywords="landscape architecture, terrace garden design, lawn care, drip irrigation, vertical garden, villa landscaping, commercial garden maintenance, Gajraula, Amroha, Delhi NCR"
+        canonicalUrl="https://ecogreengarden.com/services"
+        schemaData={servicesCatalogSchema}
+      />
+
       <div className="mx-auto w-full max-w-7xl">
         {/* Header Section */}
         <div className={`transition-all duration-1000 ease-out ${isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-8 md:mb-16 gap-4 md:gap-6">
-            <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-emerald-800 font-bold bg-emerald-100/60 px-4 py-2 rounded-full w-fit">
-              Premium Horticultural Standards
+          <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 md:mb-16 gap-4 md:gap-5">
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-emerald-800 font-bold bg-emerald-100/80 px-4 py-2 rounded-full w-fit flex items-center gap-1.5 shadow-2xs">
+              <Sparkles size={14} className="text-emerald-700" />
+              18 Specialized Horticultural & Engineering Services
             </span>
 
-            <h2 className="mt-2 text-3xl sm:text-6xl font-light text-[#061b0e] tracking-tight font-['EB_Garamond'] leading-[1.2] sm:leading-[1.1] transition-all duration-500 ease-in-out hover:text-emerald-950">
-              The Green Thumb <span className="font-semibold italic text-emerald-900">Experience</span>
-            </h2>
+            <h1 className="mt-2 text-3xl sm:text-6xl font-light text-[#061b0e] tracking-tight font-['EB_Garamond'] leading-[1.15]">
+              Expert Landscape Architecture & <span className="font-semibold italic text-emerald-900">Garden Engineering</span>
+            </h1>
 
-            <p className="text-sm sm:text-[16px] text-[#434843] max-w-[515px] leading-relaxed font-light mt-1">
-              We design, construct, and manage elite residential and commercial landscape ecosystems backed by experienced horticultural architects.
+            <p className="text-sm sm:text-base text-[#434843] max-w-2xl leading-relaxed font-light mt-1">
+              From high-altitude urban terrace retreats and automated drip networks to sprawling villa gardens and corporate green plazas, our certified landscape architects deliver long-lasting botanical excellence across Amroha, Gajraula, Moradabad, and Delhi NCR.
             </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-emerald-900 font-medium pt-2">
+              <span className="flex items-center gap-1.5"><ShieldCheck size={16} className="text-emerald-700" /> 15+ Years Mastery</span>
+              <span className="flex items-center gap-1.5"><CheckCircle size={16} className="text-emerald-700" /> 100% Eco-Friendly Materials</span>
+              <span className="flex items-center gap-1.5"><Sparkles size={16} className="text-emerald-700" /> Custom 3D Masterplans</span>
+            </div>
           </div>
         </div>
 
-        {/* Grid Section */}
+        {/* 18 Services Grid Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {servicesList.map((service, index) => (
             <div
@@ -63,30 +82,34 @@ const Services = () => {
             >
               <div
                 onClick={() => navigate(`/services/${service.id}`)}
-                className="relative overflow-hidden h-[200px] md:h-[260px] rounded-2xl flex flex-col justify-end cursor-pointer group shadow-md hover:shadow-xl hover:scale-[1.03] active:scale-[1.01] transition-all duration-200 ease-out will-change-transform bg-stone-800"
+                className="relative overflow-hidden h-[220px] md:h-[280px] rounded-2xl flex flex-col justify-end cursor-pointer group shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.99] transition-all duration-300 ease-out will-change-transform bg-stone-900 border border-stone-200"
               >
                 <img 
                   src={service.image} 
                   alt={service.title} 
-                  className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-300 ease-out group-hover:scale-105" 
+                  className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 ease-out group-hover:scale-105" 
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent z-10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent z-10" />
                 
-                <div className="p-5 md:p-6 w-full relative z-20 text-white">
-                  <h3 className="text-lg md:text-xl font-semibold font-['EB_Garamond'] transition-colors duration-200 group-hover:text-[#ccebc7]">
+                <div className="p-5 md:p-6 w-full relative z-20 text-white flex flex-col justify-end h-full">
+                  <div className="mb-auto pt-2">
+                    <span className="text-[9px] uppercase tracking-widest text-emerald-400 font-bold bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800/60">
+                      Service 0{index + 1}
+                    </span>
+                  </div>
+
+                  <h2 className="text-xl md:text-2xl font-semibold font-['EB_Garamond'] transition-colors duration-200 group-hover:text-[#ccebc7] leading-snug">
                     {service.title}
-                  </h3>
-                  <p className="text-white/80 text-xs mt-1 md:mt-2 line-clamp-2 leading-relaxed">
+                  </h2>
+                  <p className="text-white/80 text-xs mt-1.5 md:mt-2 line-clamp-2 leading-relaxed font-light">
                     {service.description}
                   </p>
                   
-                  {/* Explore button - Hidden by default, slides up and fades in on hover/active tap */}
-                  <div className="mt-3 md:mt-4 h-4 overflow-hidden">
-                    <div className="opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 ease-out">
-                      <button className="text-[11px] md:text-xs font-bold uppercase tracking-widest text-[#ccebc7] flex items-center gap-2">
-                        Explore <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1" />
-                      </button>
-                    </div>
+                  {/* Explore button indicator */}
+                  <div className="mt-3 md:mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                    <span className="text-[11px] md:text-xs font-bold uppercase tracking-widest text-[#ccebc7] flex items-center gap-2 group-hover:text-emerald-300 transition-colors">
+                      View Service Details <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </span>
                   </div>
                 </div>
               </div>

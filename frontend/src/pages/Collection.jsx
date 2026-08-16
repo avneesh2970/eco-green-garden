@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { ShopContext } from '../context/ShopContext';
 import { assets } from '../assets/assets';
 import ProductItem from '../components/ProductItem';
+import SEOHead from '../components/SEOHead';
 
 const Collection = () => {
   const { products, search, showSearch } = useContext(ShopContext);
@@ -12,9 +13,8 @@ const Collection = () => {
   const [sortType, setSortType] = useState('relevant');
   const [isMounted, setIsMounted] = useState(false);
 
-  // --- PAGINATION STATES ---
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 21; // 7 rows × 3 cards per row = 21 items
+  const itemsPerPage = 21;
 
   useEffect(() => {
     const timer = setTimeout(() => setIsMounted(true), 100);
@@ -45,7 +45,7 @@ const Collection = () => {
     }
 
     setFilterProducts(productsCopy);
-    setCurrentPage(1); // Reset to first page when filters change
+    setCurrentPage(1);
   };
 
   const sortProduct = () => {
@@ -81,32 +81,39 @@ const Collection = () => {
     sortProduct();
   }, [sortType]);
 
-  // --- PAGINATION CALCULATIONS ---
   const indexOfLastProduct = currentPage * itemsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - itemsPerPage;
   const currentProducts = filterProducts.slice(indexOfFirstProduct, indexOfLastProduct);
   const totalPages = Math.ceil(filterProducts.length / itemsPerPage);
 
   return (
-    <main className="bg-[#f5f7f4] min-h-screen py-6 px-4 sm:py-8 sm:px-8 lg:px-16 font-['Work_Sans']">
+    <main className="bg-[#f5f7f4] min-h-screen py-6 px-4 sm:py-8 sm:px-8 lg:px-16 font-['Work_Sans'] text-stone-800">
+      {/* Dynamic SEO Head Integration */}
+      <SEOHead
+        title="Plant Nursery Collection & Botanical Catalog | Eco Green Garden"
+        description="Browse Eco Green Garden's extensive nursery plant collection: Indoor tropicals, creepers, ground covers, fruit trees, palms, and timber trees in Amroha & Gajraula."
+        keywords="plant nursery collection, indoor plants, fruit plants nursery, palm trees, timber plants, ground covers, Eco Green Garden plants, Gajraula nursery"
+        canonicalUrl="https://ecogreengarden.com/collection"
+      />
+
       <div className="max-w-7xl mx-auto w-full">
         
-       {/* Header Section */}
-<div className={`transition-all duration-1000 ease-out mb-10 md:mb-16 ${isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-  <div className="flex flex-col items-center text-center max-w-3xl mx-auto gap-4 md:gap-6">
-    <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-emerald-800 font-bold bg-emerald-100/60 px-4 py-2 rounded-full w-fit">
-      Hand-Grown Specimen Nursery
-    </span>
+        {/* Header Section */}
+        <div className={`transition-all duration-1000 ease-out mb-10 md:mb-16 ${isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="flex flex-col items-center text-center max-w-3xl mx-auto gap-4 md:gap-6">
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-emerald-800 font-bold bg-emerald-100/60 px-4 py-2 rounded-full w-fit">
+              Hand-Grown Specimen Nursery
+            </span>
 
-    <h1 className="mt-2 text-3xl sm:text-6xl font-light text-[#061b0e] tracking-tight font-['EB_Garamond'] leading-[1.2] sm:leading-[1.1] lg:whitespace-nowrap transition-all duration-500 ease-in-out hover:text-emerald-950">
-      Our Exclusive <span className="font-semibold italic text-emerald-900">Plant Collection</span>
-    </h1>
+            <h1 className="mt-2 text-3xl sm:text-6xl font-light text-[#061b0e] tracking-tight font-['EB_Garamond'] leading-[1.2] sm:leading-[1.1] lg:whitespace-nowrap transition-all duration-500 ease-in-out hover:text-emerald-950">
+              Our Exclusive <span className="font-semibold italic text-emerald-900">Plant Collection</span>
+            </h1>
 
-    <p className="text-sm sm:text-[16px] text-[#434843] max-w-[515px] leading-relaxed font-light mt-1">
-      Discover our curated collection of nursery-grown specimens, from rare indoor tropicals to hardy fruit-bearing trees.
-    </p>
-  </div>
-</div>
+            <p className="text-sm sm:text-[16px] text-[#434843] max-w-[515px] leading-relaxed font-light mt-1">
+              Discover our curated collection of nursery-grown specimens, from rare indoor tropicals to hardy fruit-bearing trees.
+            </p>
+          </div>
+        </div>
 
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
 
@@ -129,7 +136,7 @@ const Collection = () => {
 
             <div className={`mt-3 lg:mt-0 space-y-6 bg-white/70 backdrop-blur-md p-6 rounded-2xl border border-stone-200/80 shadow-sm transition-all duration-300 ${showFilter ? 'block' : 'hidden lg:block'}`}>
               <div>
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-emerald-950 mb-4">Categories</h3>
+                <h2 className="text-[11px] font-bold uppercase tracking-wider text-emerald-950 mb-4">Categories</h2>
                 <div className="space-y-3">
                   {[
                     { value: 'Indoor Plants', label: 'Indoor Plants' },
@@ -183,7 +190,6 @@ const Collection = () => {
                   Showing <span className="font-semibold text-stone-800">{filterProducts.length > 0 ? indexOfFirstProduct + 1 : 0}-{Math.min(indexOfLastProduct, filterProducts.length)}</span> of <span className="font-semibold text-stone-800">{filterProducts.length}</span> luxury specimens
                 </span>
 
-                {/* Swipeable Sort Pill Tabs */}
                 <div className="flex items-center gap-3 w-full sm:w-auto">
                   <span className="text-xs sm:text-sm text-stone-500 font-medium whitespace-nowrap hidden sm:inline">Sort by:</span>
                   
@@ -234,7 +240,6 @@ const Collection = () => {
               )}
             </div>
 
-            {/* Pagination Controls */}
             {totalPages > 1 && (
               <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 mt-12 pb-6">
                 <button

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /userdashboard
+Disallow: /profilesetup
+Disallow: /cart
+Disallow: /payment
+Disallow: /summary
+Disallow: /verify
+
+Sitemap: https://ecogreengarden.com/sitemap.xml

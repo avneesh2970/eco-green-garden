@@ -10,6 +10,8 @@ import Login from './pages/Login';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SearchBar from './components/SearchBar';
+import WhatsAppButton from './components/WhatsAppButton';
+import ScrollToTop from './components/ScrollToTop';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Verify from './pages/Verify';
@@ -26,6 +28,7 @@ import Blog from './pages/Blog';
 import BlogDetail from './components/BlogDetail';
 import Gallery from './pages/Gallery';
 import ServiceDetail from './components/ServicesDetail';
+import NotFound from './pages/NotFound';
 
 const App = () => {
   const location = useLocation();
@@ -65,6 +68,9 @@ const App = () => {
 
   return (
     <>
+      {/* Resets viewport scroll to top on every route change */}
+      <ScrollToTop />
+
       {!shouldHideNavbar && (
         <>
           <Navbar />
@@ -96,6 +102,8 @@ const App = () => {
         <Route path="/enquiry" element={<Enquiry />} />
         <Route path="/blogs" element={<Blog />} />
         <Route path="/blog/:id" element={<BlogDetail />} />
+        {/* 404 Catch-All Route */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <ToastContainer
@@ -107,16 +115,10 @@ const App = () => {
         pauseOnHover
         draggable
         theme="light"
-        toastClassName={() =>
-          'relative flex p-4 min-h-16 rounded-2xl justify-between overflow-hidden cursor-pointer bg-white/95 backdrop-blur-md border border-stone-100 shadow-[0_10px_30px_rgba(11,34,22,0.08)] mb-4'
-        }
-        bodyClassName={() =>
-          'flex text-xs sm:text-sm font-light tracking-wide text-stone-800 items-center p-0 m-0'
-        }
-        progressClassName={() =>
-          'absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-700 to-emerald-950'
-        }
       />
+
+      {/* Global Floating WhatsApp Action Widget */}
+      <WhatsAppButton />
 
       {!shouldHideFooter && <Footer />}
     </>
