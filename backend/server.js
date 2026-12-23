@@ -39,4 +39,35 @@ app.get('/', (req, res) => {
     res.send("API Working")
 })
 
-app.listen(port, () => console.log('Backend Started on Port : ' + port))
+// Lightweight health check endpoint for Render / uptime monitors
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        status: 'ok',
+        uptime: Math.round(process.uptime()),
+        timestamp: new Date().toISOString()
+    })
+})
+
+app.listen(port, () => {
+    console.log('Backend Started on Port : ' + port)
+
+    // Keep Render free tier awake by pinging /health every 14 minutes (Render injects RENDER_EXTERNAL_URL)
+    const keepAliveBaseUrl = (process.env.KEEP_ALIVE_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/$/, '')
+    const isServerless = Boolean(process.env.VERCEL)
+    const enableKeepAlive = keepAliveBaseUrl && !isServerless && process.env.DISABLE_KEEP_ALIVE !== 'true'
+
+    if (enableKeepAlive) {
+        const PING_INTERVAL_MS = 14 * 60 * 1000
+        const pingUrl = `${keepAliveBaseUrl}/health`
+        console.log(`Keep-alive enabled: pinging ${pingUrl} every 14 min`)
+
+        setInterval(async () => {
+            try {
+                const response = await fetch(pingUrl)
+                console.log(`Keep-alive ping ${response.status} at ${new Date().toISOString()}`)
+            } catch (err) {
+                console.error('Keep-alive ping failed:', err.message)
+            }
+        }, PING_INTERVAL_MS)
+    }
+})
